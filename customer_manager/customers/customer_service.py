@@ -20,9 +20,8 @@ class CustomerManager:
     def view_all_customers(self):
         if not self.customers:
             print("No customers exists")
-            return
-        for customer in self.customers:
-            print(customer)
+            return None 
+        return self.customers
 
     def search_customer(self, customer_id):
         if not isinstance(customer_id, int):
@@ -41,9 +40,6 @@ class CustomerManager:
             for index, customer in enumerate(self.customers):
                 if customer.customer_id == customer_id:
                     del self.customers[index]
-                    return ("Customer deleted successfully")
-                
-            return ("Requested customer ID does not exists")
-        else:
-            return ("No customers available")
+                    return True
+            return False
 
