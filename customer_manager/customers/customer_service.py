@@ -15,6 +15,7 @@ class CustomerManager:
         )
         self.customers.append(customer)
         CustomerManager.customer_id+=1
+        return customer
 
     def view_all_customers(self):
         if not self.customers:
@@ -28,8 +29,8 @@ class CustomerManager:
             raise ValueError("Customer ID must be integer")
 
         for customer in self.customers:
-            if customer.get("id") == customer_id:
-                print(customer)
+            if customer.customer_id == customer_id:
+                return customer
         return None
 
     def delete_customer(self, customer_id):
