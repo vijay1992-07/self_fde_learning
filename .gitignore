@@ -1,0 +1,5 @@
+.DS_Store
+customers.db
+**/__pycache__/
+*.cpython-*.pyc
+

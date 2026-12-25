@@ -1,20 +1,16 @@
 from customers.customer import Customer
+from database import insert_customer
 
 class CustomerManager:
-    customer_id = 1
-
-    def __init__(self):
-        self.customers = []
-        
 
     def add_customer(self, name, email):
-        customer = Customer(
-            customer_id = CustomerManager.customer_id,
+        customer_id:int = insert_customer(name, email)
+
+        customer: Customer = Customer(
+            customer_id = customer_id,
             name = name,
             email = email
         )
-        self.customers.append(customer)
-        CustomerManager.customer_id+=1
         return customer
 
     def view_all_customers(self):
