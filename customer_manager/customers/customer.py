@@ -6,3 +6,6 @@ class Customer:
 
     def __str__(self):
         return f"ID: {self.customer_id}, Name: {self.name}, Email: {self.email}"
+
+    def __repr__(self):
+        return f"Customer(id={self.customer_id}, name='{self.name}', email='{self.email}')"
