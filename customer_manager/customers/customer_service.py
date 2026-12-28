@@ -36,7 +36,7 @@ class CustomerManager:
         
         temp_customer_list:list[Customer] = []
 
-        if customer_list:
+        if temp_all_customers_info:
             for customer_id, name, email in temp_all_customers_info:
                 customer:Customer = Customer(
                     customer_id = customer_id,
@@ -46,7 +46,7 @@ class CustomerManager:
                 temp_customer_list.append(customer)
             return temp_customer_list
         
-        return None
+        return []
 
     def get_customer_using_id(self, customer_id:int):
         """ get customer information by their unique id
@@ -79,7 +79,7 @@ class CustomerManager:
             True if successfully updated otherwise False
         """
         # return True if result is 1 otherwise False
-        return update_cust_email(customer_id, email) != 0: 
+        return update_cust_email(customer_id, email) != 0
 
     def delete_customer(self, customer_id:int):
         """
