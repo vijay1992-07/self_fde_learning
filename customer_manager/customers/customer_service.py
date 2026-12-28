@@ -1,5 +1,9 @@
+import sqlite3
 from customers.customer import Customer
 from database import insert_cust, get_all_cust, get_cust_by_id, update_cust_email, delete_cust
+
+class DuplicateEmailError(Exception):
+    pass
 
 class CustomerManager:
 
@@ -14,7 +18,10 @@ class CustomerManager:
         Return:
             Customer class object 
         """
-        customer_id:int = insert_cust(name, email)
+        try:
+            customer_id:int = insert_cust(name, email)
+        except sqlite3.IntegrityError:
+            raise DuplicateEmailError ("Email already exists")
 
         customer: Customer = Customer(
             customer_id = customer_id,
@@ -79,7 +86,11 @@ class CustomerManager:
             True if successfully updated otherwise False
         """
         # return True if result is 1 otherwise False
-        return update_cust_email(customer_id, email) != 0
+        try: 
+            return update_cust_email(customer_id, email) != 0
+        except sqlite3.IntegrityError:
+            raise DuplicateEmailError ("Email already exists")
+
 
     def delete_customer(self, customer_id:int):
         """
@@ -92,4 +103,7 @@ class CustomerManager:
             True if success or False for failure
         """
         # return True if result is 1 otherwise False
-        return delete_cust(customer_id) != 0
+        try:
+            return delete_cust(customer_id) != 0
+        except sqlite3.IntegrityError:
+            raise DuplicateEmailError ("Email already exists")

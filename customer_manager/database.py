@@ -119,8 +119,6 @@ def delete_cust(customer_id:int):
         )
         connection.commit()
         return cursor.rowcount
-    except sqlite3.IntegrityError:
-        raise
     finally:
         connection.close()
 

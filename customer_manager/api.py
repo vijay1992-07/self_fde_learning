@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException
-from customers.customer_service import CustomerManager
-from schemas import CustomerCreate
+from customers.customer_service import CustomerManager, DuplicateEmailError
+from schemas import CustomerCreate, CustomerUpdate
 
 app = FastAPI()
 
@@ -9,7 +9,7 @@ cust = CustomerManager()
 #This function is needed because when a customer is added its added as an object to Customer class and object cannot be returned thus converted to dict
 def obj_to_dict(obj):
     return {
-        "customer_ID":obj.customer_id,
+        "customer_id":obj.customer_id,
         "name":obj.name,
         "email":obj.email
     }
@@ -20,24 +20,44 @@ def home():
 
 @app.post("/customers", status_code=201)
 def create_customer(customer:CustomerCreate):
-    new_customer = cust.add_customer(
+    try:
+        new_customer = cust.add_customer(
         name = customer.name,
         email = customer.email
     )
-
+    except DuplicateEmailError:
+        raise HTTPException(
+            status_code = 409,
+            detail = "customer email already exists"
+        )
     return obj_to_dict(new_customer)
 
+@app.put("/customers/{customer_id}")
+def update_customer(customer_id:int, customer: CustomerUpdate):
+    try:
+        if cust.update_customer_email(customer_id, customer.email):
+            return {"message": "Customer email updated successfully"}
+        else:
+            raise HTTPException(
+                status_code=404,
+                detail="Customer not found"
+            )
+    except DuplicateEmailError:
+        raise HTTPException(
+            status_code = 409,
+            detail = "customer email already exists"
+        )
 
 @app.get("/customers")
 def get_all_customers():
-    temp = cust.view_all_customers()
-    if temp is not None:
+    temp = cust.get_customers()
+    if temp:
         return [obj_to_dict(c) for c in temp]
-    return {"message":"No customer exists"} 
+
 
 @app.get("/customers/{customer_id}")
 def get_a_customer(customer_id:int):
-    temp = cust.search_customer(customer_id)
+    temp = cust.get_customer_using_id(customer_id)
     
     if temp is None:
         raise HTTPException(
