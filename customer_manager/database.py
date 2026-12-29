@@ -1,8 +1,41 @@
 import sqlite3
+import os 
+import logging 
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s %(message)s"
+)
+
+logger = logging.getLogger(__name__)
+
+def init_db():
+    connection = get_connection()
+    cursor = connection.cursor()
+
+    cursor.execute(
+        """
+        CREATE TABLE IF NOT EXISTS customers(
+        customer_id INTEGER PRIMARY KEY,
+        name TEXT NOT NULL,
+        email TEXT UNIQUE NOT NULL
+        )
+        """
+    )
+    connection.commit()
+    connection.close()
+
 
 def get_connection():
     """Create and return a SQLite database connection"""
-    connection = sqlite3.connect("customers.db")
+    db_path = os.getenv("CUSTOMER_DB_PATH", "customers.db")
+    
+    logger.info("Establishing database connection")
+    
+    connection = sqlite3.connect(db_path)
+    
+    logger.info("Database connection established")
+    
     return connection
 
 def insert_cust(name:str, email:str):
@@ -23,6 +56,7 @@ def insert_cust(name:str, email:str):
         customer_id = cursor.lastrowid
         return customer_id
     except sqlite3.IntegrityError:
+        logger.exception("Failed to insert customer into database")
         raise    
     finally:
         connection.close()
@@ -123,6 +157,6 @@ def delete_cust(customer_id:int):
         connection.close()
 
 if __name__ == "__main__":
-    print(get_all_cust())
+    get_connection()
 
 

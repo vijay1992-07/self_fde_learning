@@ -51,9 +51,7 @@ def update_customer(customer_id:int, customer: CustomerUpdate):
 @app.get("/customers")
 def get_all_customers():
     temp = cust.get_customers()
-    if temp:
-        return [obj_to_dict(c) for c in temp]
-
+    return [obj_to_dict(c) for c in temp]
 
 @app.get("/customers/{customer_id}")
 def get_a_customer(customer_id:int):
