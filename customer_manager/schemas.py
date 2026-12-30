@@ -1,7 +1,10 @@
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 
 class CustomerCreate(BaseModel):
-    name: str
+    name: str = Field (
+        min_length = 1,
+        str_strip_whitespace=True
+    )
     email: EmailStr
 
 class CustomerUpdate(BaseModel):
