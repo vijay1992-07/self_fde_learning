@@ -24,7 +24,7 @@ def init_db():
 
 def get_connection():
     """Create and return a SQLite database connection"""
-    db_path = os.getenv("CUSTOMER_DB_PATH", "customers.db")
+    db_path = os.getenv("CUSTOMER_DB_PATH", "/app/data/customers.db")
     connection = sqlite3.connect(db_path)
     logger.info("Database connection established")
     return connection

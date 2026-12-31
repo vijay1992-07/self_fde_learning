@@ -2,6 +2,7 @@ import logging
 from fastapi import FastAPI, HTTPException
 from customers.customer_service import CustomerManager, DuplicateEmailError
 from schemas import CustomerCreate, CustomerUpdate
+from database import init_db
 
 logging.basicConfig(
     level=logging.INFO,
@@ -21,6 +22,10 @@ def obj_to_dict(obj):
         "name":obj.name,
         "email":obj.email
     }
+
+@app.on_event("startup")
+def startup_event():
+    init_db()
 
 @app.get("/")
 def home():

@@ -1,0 +1,15 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+
+*.db
+
+test_*.py
+conftest.py
+
+.env
+.venv/
+venv/
+
+.git/
+.DS_Store
